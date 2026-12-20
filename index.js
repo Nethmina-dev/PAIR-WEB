@@ -12,7 +12,8 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || "0.0.0.0";
 
 import("events").then((events) => {
     events.EventEmitter.defaultMaxListeners = 500;
@@ -29,8 +30,8 @@ app.get("/", (req, res) => {
 app.use("/pair", pairRouter);
 app.use("/qr", qrRouter);
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`Server running on http://${HOST}:${PORT}`);
 });
 
 export default app;
