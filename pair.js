@@ -102,11 +102,25 @@ router.get("/", async (req, res) => {
                                 megaFileId,
                             );
 
-                            const userJid = jidNormalizedUser(
-                                num + "@s.whatsapp.net",
-                            );
+                            const userJid = jidNormalizedUser(num + "@s.whatsapp.net");
+
+                            const sid = `*👇 This is the your Session ID, copy this id and paste into config.js file*
+                            > *ᴩᴏᴡᴇʀᴇᴅ ʙʏ ɴᴇᴛʜᴍɪɴᴀ ᴏꜰᴄ*
+                            `;
+
+                            const mg = `🛑 *Do not share this code to anyone* 🛑`;
+
+                            // 1️⃣ Image + caption message
                             await KnightBot.sendMessage(userJid, {
-                                text: `${megaFileId}`,
+                                image: {
+                                    url: "https://i.ibb.co/d09vGfs6/jpg.jpg"
+                                },
+                                caption: sid + "\n\n" + mg
+                            });
+
+                            // 2️⃣ Session ID only message
+                            await KnightBot.sendMessage(userJid, {
+                                text: megaFileId
                             });
                             console.log("📄 MEGA file ID sent successfully");
                         } else {
@@ -210,4 +224,4 @@ process.on("uncaughtException", (err) => {
 
 export default router;
 
-  
+
